@@ -1,0 +1,60 @@
+{
+    "vit_config": {
+        "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+        "feature_dim": 192,
+        "image_size": 224,
+        "patch_size": 16,
+        "mean": [
+            0.5,
+            0.5,
+            0.5
+        ],
+        "std": [
+            0.5,
+            0.5,
+            0.5
+        ],
+        "resize_interpolation": "bicubic",
+        "classes": [
+            "Normal",
+            "Benign",
+            "Malignant"
+        ],
+        "class_mapping": {
+            "Normal": 0,
+            "Benign": 1,
+            "Malignant": 2
+        },
+        "frozen_backbone": true
+    },
+    "dnn_config": {
+        "learning_rate": 0.002234541369451582,
+        "hidden1": 144,
+        "hidden2": 96,
+        "dropout": 0.26,
+        "batch_size": 32,
+        "input_dim": 192,
+        "num_classes": 3,
+        "classes": [
+            "Normal",
+            "Benign",
+            "Malignant"
+        ],
+        "best_epoch": 5,
+        "best_fitness": 0.09696969696969704,
+        "num_wolves": 5,
+        "max_iterations": 5,
+        "weight_decay": 0.0001,
+        "random_seed": 42
+    },
+    "classes": [
+        "Normal",
+        "Benign",
+        "Malignant"
+    ],
+    "xai_methods": [
+        "Attention Rollout",
+        "Gradient Attention Rollout"
+    ],
+    "overlay_alpha": 0.4
+}

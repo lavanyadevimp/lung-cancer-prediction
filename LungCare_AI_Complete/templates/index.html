@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LungCare AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            LungCare <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="#analysis">Analysis</a>
+
+            <a href="#about">About</a>
+
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="tag">AI RESEARCH PROJECT</div>
+
+        <h1>
+            Explainable Lung Cancer Detection
+        </h1>
+
+        <p>
+            An Explainable Hybrid Vision Transformer
+            and Deep Neural Network Framework with
+            Grey Wolf Optimization.
+        </p>
+
+        <div class="technologies">
+
+            <span>Vision Transformer</span>
+            <span>DNN</span>
+            <span>GWO</span>
+            <span>Explainable AI</span>
+
+        </div>
+
+        <a class="hero-button" href="#analysis">
+            Start Analysis
+        </a>
+
+    </section>
+
+</header>
+
+<main class="container">
+
+    <section class="notice">
+
+        Research and educational prototype only.
+        Not for medical diagnosis.
+        Upload only de-identified research images.
+
+    </section>
+
+    <section class="card" id="analysis">
+
+        <h2>Upload Lung CT Image</h2>
+
+        <p class="subtitle">
+            Upload a dataset-compatible CT image
+            to generate classification results.
+        </p>
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+        <form action="/predict"
+              method="POST"
+              enctype="multipart/form-data"
+              id="uploadForm">
+
+            <div class="upload-area">
+
+                <div class="upload-icon">
+                    &#8679;
+                </div>
+
+                <h3>Select CT Image</h3>
+
+                <p>JPG, JPEG or PNG | Max 10 MB</p>
+
+                <input type="file"
+                       name="file"
+                       id="fileInput"
+                       accept=".jpg,.jpeg,.png"
+                       required>
+
+                <img id="preview"
+                     alt="Selected CT image"
+                     hidden>
+
+            </div>
+
+            <button type="submit"
+                    id="analyzeButton">
+
+                Analyze CT Image
+
+            </button>
+
+            <p id="loadingMessage" hidden>
+
+                Analyzing image and generating
+                explainability maps. Please wait...
+
+            </p>
+
+        </form>
+
+    </section>
+
+    {% if result %}
+
+    <section class="card" id="results">
+
+        <h2>Analysis Results</h2>
+
+        <div class="prediction-box
+                    {{ result.prediction | lower }}">
+
+            <p>Predicted Category</p>
+
+            <h1>{{ result.prediction }}</h1>
+
+            <h3>{{ result.confidence }}%</h3>
+
+            <p>Model Softmax Score</p>
+
+        </div>
+
+        <h3>Classification Scores</h3>
+
+        <div class="probabilities">
+
+            {% for item in result.probabilities %}
+
+            <div class="probability-item">
+
+                <div class="probability-label">
+
+                    <span>{{ item.label }}</span>
+
+                    <strong>{{ item.score }}%</strong>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-bar
+                                {{ item.label | lower }}"
+                         style="width: {{ item.score }}%">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <h3>Explainable AI Visualization</h3>
+
+        <div class="image-grid">
+
+            <div class="image-card">
+
+                <img src="data:image/png;base64,{{ result.original }}"
+                     alt="Original CT image">
+
+                <h4>Original CT Image</h4>
+
+            </div>
+
+            <div class="image-card">
+
+                <img src="data:image/png;base64,{{ result.heatmap }}"
+                     alt="Gradient attention heatmap">
+
+                <h4>Attention Heatmap</h4>
+
+            </div>
+
+            <div class="image-card">
+
+                <img src="data:image/png;base64,{{ result.overlay }}"
+                     alt="Attention overlay">
+
+                <h4>XAI Overlay</h4>
+
+            </div>
+
+        </div>
+
+        <div class="explanation">
+
+            <h3>Understanding the Result</h3>
+
+            <p>
+                The heatmap visualizes regions associated
+                with the model's predicted class using
+                Gradient Attention Rollout.
+            </p>
+
+            <p>
+                Warmer colors indicate relatively higher
+                attribution. They do not identify confirmed
+                tumor boundaries or cancer locations.
+            </p>
+
+            <p>
+                Classification scores are not clinically
+                calibrated cancer probabilities.
+            </p>
+
+        </div>
+
+        <a class="reset-button" href="/">
+            Analyze Another Image
+        </a>
+
+    </section>
+
+    {% endif %}
+
+    <section class="card" id="about">
+
+        <h2>About the Research Framework</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+
+                <h3>Vision Transformer</h3>
+
+                <p>
+                    Extracts 192-dimensional features
+                    from lung CT images.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>Deep Neural Network</h3>
+
+                <p>
+                    Classifies images into Normal,
+                    Benign and Malignant categories.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>Grey Wolf Optimization</h3>
+
+                <p>
+                    Searches for suitable DNN
+                    hyperparameter combinations.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>Explainable AI</h3>
+
+                <p>
+                    Visualizes class-specific attention
+                    using gradient-based attribution.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <h3>LungCare AI</h3>
+
+    <p>
+        Hybrid ViT-DNN-GWO Research Framework
+    </p>
+
+    <p>
+        Department of Computer Science
+    </p>
+
+    <small>
+        Academic research prototype.
+        Not a clinical diagnostic system.
+    </small>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+</body>
+</html>
